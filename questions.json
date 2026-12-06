@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What are the main differences between the EU AI Act's risk categories and what obligations apply to high-risk AI systems?",
+    "key_facts": [
+      "The EU AI Act classifies AI systems into four risk tiers: Unacceptable risk (prohibited), High risk, Specific/Limited risk (transparency requirements), and Minimal/No risk.",
+      "Unacceptable risk systems are banned, including social scoring, cognitive behavioral manipulation harming individuals, and biometric categorization predicting sexual orientation or political beliefs.",
+      "High-risk AI systems (e.g., critical infrastructure, education, employment, law enforcement) must implement comprehensive risk management and data governance throughout their lifecycle.",
+      "High-risk AI systems require detailed technical documentation, automatic logging/record-keeping, user transparency, robust human oversight, accuracy, and cybersecurity.",
+      "High-risk systems must undergo conformity assessments and be registered in the EU public database before deployment on the EU market."
+    ]
+  },
+  {
+    "question": "What is retrieval-augmented generation and what are its main known failure modes?",
+    "key_facts": [
+      "Retrieval-Augmented Generation (RAG) enhances LLMs by retrieving relevant documents from an external corpus (via semantic or keyword search) and injecting them into the context window.",
+      "Retrieval failure is a primary failure mode, where retrieval returns irrelevant, incomplete, or out-of-date documents (low recall or precision).",
+      "Hallucination and faithfulness failure occurs when the LLM generates unsupported assertions despite having retrieved context, or ignores the context entirely.",
+      "Context integration and synthesis failures occur when the retrieved context contains contradictory information or when the LLM suffers from 'lost in the middle' phenomenon.",
+      "Formatting and extraction failures occur when the generator fails to extract specific answer parameters or outputs malformed responses from the retrieved knowledge."
+    ]
+  },
+  {
+    "question": "What are the current approaches to evaluating LLM-based agents, and what benchmarks are commonly used?",
+    "key_facts": [
+      "Agent evaluation approaches include intermediate trajectory/tool-call accuracy, final-state environmental goal completion, human-in-the-loop assessment, and LLM-as-a-judge for complex open-ended outputs.",
+      "SWE-bench is a widely used benchmark for evaluating code agents on real-world GitHub software engineering issues and pull requests.",
+      "Web and OS agent benchmarks include WebArena, VisualWebArena, and OSWorld for testing multi-step web browsing and operating system interactions.",
+      "General tool-use and multi-step reasoning benchmarks include GAIA (General AI Assistants), AgentBench, and ToolBench.",
+      "A key challenge in agent evaluation is non-determinism, benchmark data contamination, and sandbox security during automated test execution."
+    ]
+  },
+  {
+    "question": "How does the Model Context Protocol (MCP) work and what problem does it solve?",
+    "key_facts": [
+      "MCP is an open standard designed to solve the M-by-N integration problem by replacing proprietary connectors with a universal protocol between AI clients and external data/tools.",
+      "The MCP architecture follows a client-host-server model: the Host manages client instances, each Client maintains a connection to one Server, and Servers expose tools, resources, and prompts.",
+      "MCP separates communication into a Data layer (JSON-RPC 2.0 message protocol) and a Transport layer (stdio for local processes, Streamable HTTP/SSE for remote services).",
+      "Core primitives exposed by MCP servers are Resources (file-like read-only data), Tools (callable functions with side effects), and Prompts (reusable parameterized prompt templates).",
+      "MCP enforces security boundaries where the host application maintains control over permissions, user approval prompts, and data access policies."
+    ]
+  },
+  {
+    "question": "What are the main causes and mitigation strategies for hallucinations in large language models?",
+    "key_facts": [
+      "Hallucinations arise from limitations in pre-training data (noise, outdated facts, web misinformation), objective misalignment (next-token prediction vs factual accuracy), and imperfect parametric memory retrieval.",
+      "Inference-time mitigation strategies include Retrieval-Augmented Generation (RAG), external tool calling/web search, chain-of-thought prompting, self-consistency sampling, and constrained decoding.",
+      "Training-time mitigations include Reinforcement Learning from Human Feedback (RLHF) and Direct Preference Optimization (DPO) penalizing ungrounded statements, and high-quality curated fine-tuning datasets.",
+      "Fact-checking and post-hoc verification methods utilize multi-agent debate, critique-revision cycles, and automated claim verification against trusted corpora.",
+      "Uncertainty quantification methods evaluate model confidence and entropy to abstain from answering or signal low reliability."
+    ]
+  },
+  {
+    "question": "What are the main differences between LangGraph and other agent orchestration frameworks?",
+    "key_facts": [
+      "LangGraph models agent workflows as cyclical graphs (nodes as functions/agents and edges as conditional control flow), allowing native looping unlike purely DAG-based chains.",
+      "LangGraph features first-class state persistence and time-travel checkpointers, allowing execution rollback, inspection, and resumption from past states.",
+      "LangGraph supports built-in Human-in-the-Loop (HITL) breakpoints to pause graph execution for human review or input before proceeding.",
+      "Compared to conversational multi-agent frameworks like CrewAI and AutoGen (which center around agent personas and natural chat turns), LangGraph provides fine-grained, deterministic control over flow, state schemas, and parallel branching.",
+      "LangGraph integrates deeply with the LangChain ecosystem while being framework-agnostic for custom tools and LLM providers."
+    ]
+  },
+  {
+    "question": "What is the current state of solid-state battery technology for electric vehicles?",
+    "key_facts": [
+      "Solid-state batteries (SSBs) replace flammable liquid or gel electrolytes with solid electrolytes (sulfide-, oxide-, or polymer-based), enhancing thermal safety and potentially energy density.",
+      "Key technical hurdles include lithium dendrite penetration through solid separators, high solid-solid interfacial resistance, and mechanical cracking during expansion/contraction cycles.",
+      "Major automakers and battery developers (Toyota, QuantumScape, Samsung SDI, Solid Power, CATL) target commercial mass-market EV adoption between 2027 and 2030.",
+      "Semi-solid state batteries (hybrid solid-liquid electrolytes) have reached initial commercial EV deployment (e.g., WeLion/Nio 150 kWh battery pack).",
+      "Manufacturing scalability, sensitivity to moisture (especially for sulfide electrolytes), and significantly higher production costs remain critical barriers against incumbent lithium-ion technologies."
+    ]
+  },
+  {
+    "question": "What are the main methods of carbon capture and how mature is each?",
+    "key_facts": [
+      "Post-combustion capture (using chemical liquid amine solvents like MEA to separate CO2 from flue gas) is the most commercially mature technology, operating at TRL 8-9 in industrial plants.",
+      "Pre-combustion capture (gasifying fuel with steam and oxygen to separate CO2 before combustion) is mature at TRL 7-8, commonly used in fertilizer and hydrogen production.",
+      "Oxy-fuel combustion (burning fuel in pure oxygen producing flue gas of CO2 and water vapor) is technically demonstrated at TRL 6-7, with high air separation unit energy requirements.",
+      "Direct Air Capture (DAC, extracting CO2 directly from ambient air using solid sorbents or liquid solvents) is at TRL 6-7, currently operating in pilot/megawatt-scale plants (e.g., Climeworks Mammoth) but facing high capital and energy costs.",
+      "Biological and mineral carbon capture approaches (enhanced rock weathering, biochar, afforestation) vary in maturity (TRL 4-7) with challenges in durability and measurement, reporting, and verification (MRV)."
+    ]
+  },
+  {
+    "question": "What is known about the effectiveness of GLP-1 receptor agonists for weight loss and their main side effects?",
+    "key_facts": [
+      "GLP-1 receptor agonists (such as semaglutide) and dual GLP-1/GIP agonists (tirzepatide) produce substantial weight loss, achieving 15% to over 20% average body weight reduction in clinical trials (STEP and SURMOUNT).",
+      "They function by mimicking endogenous incretin hormones, delaying gastric emptying, enhancing glucose-dependent insulin secretion, and reducing appetite and food cravings via central hypothalamic signaling.",
+      "The most common adverse effects are gastrointestinal, including nausea, diarrhea, vomiting, constipation, and dyspepsia, which are usually mild to moderate and decrease over time.",
+      "Rare but serious potential risks include acute pancreatitis, gallbladder disease (cholelithiasis/cholecystitis), bowel obstruction, and boxed warnings for medullary thyroid carcinoma based on rodent studies.",
+      "Weight regain is common following discontinuation of treatment unless accompanied by sustained lifestyle interventions or maintenance pharmacotherapy."
+    ]
+  },
+  {
+    "question": "What are the main security risks of prompt injection in tool-using LLM agents and the proposed defenses?",
+    "key_facts": [
+      "Direct prompt injection involves an adversarial user supplying malicious inputs, while indirect prompt injection embeds instructions into untrusted external data (web pages, emails, database records) processed by the agent.",
+      "In tool-augmented agents, prompt injection can hijack execution control to trigger unintended tool calls (data exfiltration, unauthorized financial transactions, file deletion, or privilege escalation).",
+      "Defenses include dual-LLM architectures (separating privileged instruction executors from unprivileged data parsers) and strict delimiter/formatting boundaries.",
+      "System-level mitigations include the principle of least privilege for tool capabilities, read-only constraints, and mandatory human-in-the-loop (HITL) authorization for high-impact actions.",
+      "Monitoring guardrails (e.g., Llama Guard, NeMo Guardrails) and input/output anomaly detection inspect content for injection signatures before and after LLM processing."
+    ]
+  },
+  {
+    "question": "How does Turkey's KVKK data protection law compare with the GDPR?",
+    "key_facts": [
+      "Turkey's KVKK (Law No. 6698) was primarily modeled after the older EU Data Protection Directive 95/46/EC rather than the modern GDPR (2016/679), though recent 2024 amendments narrowed the gap.",
+      "KVKK uniquely requires data controllers to register with the Data Controllers' Registry Information System (VERBIS) before processing, whereas GDPR relies on internal Records of Processing Activities (ROPA).",
+      "The March 2024 KVKK amendment significantly updated international data transfer rules, introducing standard contracts, binding corporate rules, and adequacy mechanisms aligned with GDPR Chapter V.",
+      "Under GDPR, administrative fines can reach up to 20 million EUR or 4% of global annual turnover, whereas KVKK imposes fixed statutory fines adjusted annually according to the revaluation rate, alongside Turkish Penal Code criminal liability for illegal data processing.",
+      "Both frameworks establish core data subject rights (access, erasure, rectification) and require clear legal bases for processing, but KVKK maintains distinct classification rules for special categories of personal data."
+    ]
+  },
+  {
+    "question": "What are the leading approaches to quantum error correction and recent milestones?",
+    "key_facts": [
+      "Quantum error correction (QEC) protects fragile quantum information by encoding a single logical qubit into an entangled state of multiple physical qubits to detect and correct bit-flip (X) and phase-flip (Z) errors without destroying superposition.",
+      "The Surface Code is the leading topological architecture due to its high fault-tolerance threshold (~1%) and 2D nearest-neighbor connectivity requirements on physical architectures.",
+      "Alternative QEC approaches include Bosonic codes (cat codes, GKP codes storing information in harmonic oscillators), Color codes, and Quantum Low-Density Parity-Check (qLDPC) codes offering higher encoding rates.",
+      "In 2023-2024, Google Quantum AI demonstrated that scaling a surface code from distance 3 to distance 5 suppressed the logical error rate, showing that increasing qubit count lowers error rates beyond break-even.",
+      "Harvard, QuEra, and NIST/Quantinuum demonstrated fault-tolerant multi-logical-qubit circuits, transversal logical gates, and algorithmic fault-tolerant operations using neutral atom and trapped-ion systems."
+    ]
+  }
+]
