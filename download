@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+data/runs/*
+!data/runs/.gitkeep
+evaluation/results_v2.json
+evaluation/summary_v2.md
+*.log
+.DS_Store
+Thumbs.db

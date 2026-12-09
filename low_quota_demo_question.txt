@@ -1,0 +1,1 @@
+Using only the attached FacTrail Demo Evidence Brief, summarize the evidence workflow in 4-6 concise bullet points. Explain the difference between quote-presence verification and claim-support assessment. State the main limitation of a one-document demo. Cite every factual statement with the evidence note IDs produced by FacTrail. Do not use outside knowledge.
